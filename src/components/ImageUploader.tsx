@@ -56,7 +56,7 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({
       formData.append('image', file);
       
       // 使用统一的数据库客户端获取API基础URL和认证令牌
-      const apiBase = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000';
+      const apiBase = import.meta.env.VITE_API_BASE_URL || (import.meta.env.PROD ? '' : 'http://localhost:3000');
       const authToken = db.getAuthToken();
       
       const headers: Record<string, string> = {};

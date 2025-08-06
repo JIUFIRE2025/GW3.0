@@ -120,8 +120,13 @@ export type ApiResponse<T> = {
 const getApiBaseUrl = () => {
   const baseUrl = import.meta.env.VITE_API_BASE_URL;
   if (!baseUrl) {
-    console.warn('VITE_API_BASE_URL not configured, using default localhost:3000');
-    return 'http://localhost:3000/api';
+    // 在生产环境中使用相对路径，在开发环境中使用localhost
+    if (import.meta.env.PROD) {
+      return '/api';
+    } else {
+      console.warn('VITE_API_BASE_URL not configured, using default localhost:3000');
+      return 'http://localhost:3000/api';
+    }
   }
   return `${baseUrl}/api`;
 };
